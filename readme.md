@@ -18,12 +18,78 @@
 
 - SPA olmasına karar verdik performans avantajları vs.
 
+## Docker ile çalıştırma
+
+Docker kullanarak Laravel uygulamasını SQLite veritabanı ile çalıştırabilirsiniz.
+
+### Gereksinimler
+
+- Docker Engine veya Docker Desktop
+- Docker Compose
+
+### Uygulamayı başlatma
+
+PowerShell'de uygulama anahtarı oluşturup tek seferlik bir ortam değişkeni olarak tanımlayın:
+
+```powershell
+$env:APP_KEY = docker run --rm php:8.3-cli php -r 'echo "base64:" . base64_encode(random_bytes(32));'
+docker compose up --build -d
+```
+
+Linux veya macOS'ta:
+
+```bash
+export APP_KEY="base64:$(openssl rand -base64 32)"
+docker compose up --build -d
+```
+
+Uygulama başladıktan sonra http://localhost:8000 adresini açın.
+
+Container başlatılırken giriş noktası betiği:
+
+- SQLite dosyasını oluşturur.
+- Veritabanı migrasyonlarını çalıştırır.
+- Laravel cache yapılandırmasını derler.
+
+Docker Compose, veritabanını ve yüklenen dosyaları kalıcı volume'larda saklar:
+
+- `sqlite_data`: `/var/www/html/database/database.sqlite`
+- `app_storage`: `/var/www/html/storage/app`
+- `app_logs`: `/var/www/html/storage/logs`
+
+### Logları ve container durumunu izleme
+
+```bash
+docker compose ps
+docker compose logs -f app
+```
+
+### Uygulamayı durdurma
+
+Containerları durdurmak ancak verileri korumak için:
+
+```bash
+docker compose down
+```
+
+SQLite veritabanı dahil Docker'daki tüm uygulama verilerini silmek için:
+
+```bash
+docker compose down -v
+```
+
+### Docker image'ını yalnızca build etme
+
+```bash
+docker build -t b2b-laravel .
+```
+
 ## Back End
 
 - laravel --v 12.65.0
 - Monolithic Design
 - MVP
-- PostgreSQL
+- SQLite (Docker varsayılanı) / diğer Laravel veritabanı bağlantıları
 
 ## Front End
 
