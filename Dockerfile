@@ -42,6 +42,7 @@ RUN apt-get update \
         libicu-dev \
         libsqlite3-dev \
         libzip-dev \
+        libonig-dev \
         unzip \
     && docker-php-ext-install -j"$(nproc)" intl mbstring pdo_sqlite zip \
     && apt-get clean \
