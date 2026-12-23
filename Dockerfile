@@ -3,11 +3,11 @@ FROM node:22-alpine AS frontend
 
 WORKDIR /app
 
-COPY package.json vite.config.js postcss.config.js tailwind.config.js jsconfig.json ./
+COPY package.json vite.config.js postcss.config.js tailwind.config.js jsconfig.json package-lock.json ./
 COPY resources ./resources
 COPY public ./public
 
-RUN npm install && npm run build
+RUN npm ci && npm run build
 
 # PHP dependencies
 FROM composer:2 AS vendor

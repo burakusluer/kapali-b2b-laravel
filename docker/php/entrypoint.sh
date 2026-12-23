@@ -17,6 +17,8 @@ chown -R www-data:www-data database storage bootstrap/cache
 php artisan package:discover --ansi
 php artisan migrate --force
 php artisan optimize
+php artisan storage:link || true
+
 
 exec "$@"
 
