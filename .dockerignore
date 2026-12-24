@@ -1,7 +1,7 @@
 .git
 .gitignore
 .env
-.env.*
+#.env.*
 !.env.example
 .vscode
 .idea
@@ -18,3 +18,7 @@ tests
 phpunit.xml
 npm-debug.log
 
+compose.yaml
+Dockerfile
+readme.md
+proje_dosya_yapisi.md

@@ -167,3 +167,66 @@ docker build -t b2b-laravel .
 - 1 iş günü teklif süresi
 - Raporlar ve işlem logları
 - Ban / Yaptırım yönetimi
+
+
+### NOT
+
+_*.htaccess*_ dosyası
+
+```apacheconf
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+```
+
+* htmlrootfolder/public deployda apache2 kullandığım için bunu eklemeniz ve app key oluşturmanız gerekiyor
+* nginx kullanacaksanız tryfiles bu işi yapıyor o sebeple isteğe bağlı bıraktım
+* son repo versiyonunda projeye dahil edilmiştir
+```bash
+php artisan key:generate
+```
+
+__*.env*__
+```dotenv
+APP_NAME="Kapali B2B"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost:8080
+
+LOG_CHANNEL=stack
+LOG_LEVEL=debug
+
+DB_CONNECTION=sqlite
+DB_DATABASE=/var/www/html/database/database.sqlite
+
+BROADCAST_DRIVER=log
+CACHE_DRIVER=file
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=sync
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+```
+
+* laravel için giriş ayar dosyasıdır bu dosyada güncel repo versiyonunda eklenmiştir fakat app key hatası verirse sistme tanımassa
+```bash
+php artisan key:generate # bu işlem yeni bir app key oluşturup .env dosyasına ekler web root dosyasında olduğunuzdan emin olun laravel in root folder daki `artisan` dosyasını çalıştırır
+```

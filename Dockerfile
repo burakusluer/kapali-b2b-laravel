@@ -28,6 +28,8 @@ COPY database ./database
 COPY resources ./resources
 COPY routes ./routes
 COPY public ./public
+COPY ./.env.sample ./.env.sample
+COPY ./.htaccess.sample ./.htaccess.sample
 COPY artisan ./
 
 RUN composer dump-autoload --no-dev --optimize --classmap-authoritative
@@ -59,6 +61,8 @@ WORKDIR /var/www/html
 COPY --chown=www-data:www-data . .
 COPY --from=frontend --chown=www-data:www-data /app/public/build ./public/build
 COPY --from=vendor --chown=www-data:www-data /app/vendor ./vendor
+COPY --from=vendor --chown=www-data:www-data /app/.env.sample .env
+COPY --from=vendor --chown=www-data:www-data /app/.htaccess.sample /var/www/html/public/.htaccess
 
 COPY docker/php/entrypoint.sh /usr/local/bin/app-entrypoint
 RUN chmod +x /usr/local/bin/app-entrypoint \
@@ -68,6 +72,5 @@ RUN chmod +x /usr/local/bin/app-entrypoint \
 
 EXPOSE 80
 
-ENTRYPOINT ["app-entrypoint"]
-CMD ["apache2-foreground"]
-
+    ENTRYPOINT ["app-entrypoint"]
+    CMD ["apache2-foreground"]

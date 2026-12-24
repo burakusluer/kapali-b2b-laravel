@@ -12,13 +12,17 @@ mkdir -p \
     storage/app/public
 
 touch database/database.sqlite
-chown -R www-data:www-data database storage bootstrap/cache
+
+if ! grep -q "^APP_KEY=base64:" .env; then
+    php artisan key:generate --force
+fi
 
 php artisan package:discover --ansi
 php artisan migrate --force
-php artisan optimize
+php artisan optimize:clear
 php artisan storage:link || true
 
+chown -R www-data:www-data database storage bootstrap/cache
+chmod 664 database/database.sqlite
 
 exec "$@"
-

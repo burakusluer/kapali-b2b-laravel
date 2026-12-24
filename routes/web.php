@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CompanyDocumentController;
 
 
-
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
 Route::middleware(['auth','admin'])->group(function () {
 
@@ -49,10 +51,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/', [DashboardController::class,"index"])->name('dashboard');
 
     Route::get('/siparisler', [OrderController::class, 'index'])
-        ->name('orders.index');
+        ->name('orders.index')->name("orders.index");
 
     Route::get('/orders', [OrderController::class, 'index'])
-        ->name('orders.index');
+        ->name("orders.index.en");
 
     Route::patch('/orders/{order}/complete', [OrderController::class, 'complete'])
         ->name('orders.complete');
@@ -71,10 +73,10 @@ Route::middleware(['auth'])->group(function () {
         ->name('demands.store');
 
     Route::get('/demands/{demand}', [DemandController::class, 'show'])
-        ->name('demands.show');
+        ->name('demands.show.en');
 
     Route::get('/offers', [OfferController::class, 'index'])
-        ->name('offers.index');
+        ->name('offers.index.en');
 
     Route::post('/demands/{demand}/offers', [OfferController::class, 'store'])
         ->name('offers.store');
@@ -129,7 +131,6 @@ Route::middleware(['auth'])->group(function () {
         ->name('listings.destroy');
 });
 
-
 Route::get('/basvuru/{token}', [CompanyApplicationController::class, 'show'])
     ->name('application.show');
 
@@ -146,7 +147,7 @@ Route::get('/logout', function (Request $request){
     // Log the user out of the application
     Auth::logout();
     return redirect("login");
-})->name('logout');
+})->name('logout.en');
 
 
 require __DIR__.'/auth.php';
